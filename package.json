@@ -6,6 +6,14 @@
   "license": "MIT",
   "icon": "images/icon.png",
   "publisher": "zylwin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zylwin90/zyl-i18n.git"
+  },
+  "homepage": "https://github.com/zylwin90/zyl-i18n#readme",
+  "bugs": {
+    "url": "https://github.com/zylwin90/zyl-i18n/issues"
+  },
   "keywords": [
     "i18n",
     "vue",
