@@ -1,0 +1,4 @@
+{
+  "home": { "title": "Internationalization demo", "welcome": "Hello, {name}" },
+  "common": { "save": "Save", "cancel": "Cancel" }
+}

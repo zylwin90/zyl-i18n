@@ -1,0 +1,5 @@
+{
+  "zylI18n.localePaths": ["src/locales"],
+  "zylI18n.sourceLocale": "zh-CN",
+  "zylI18n.displayLocale": "zh-CN"
+}

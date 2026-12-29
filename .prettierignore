@@ -1,0 +1,8 @@
+# 依赖和生成文件不参与源码格式化。
+node_modules/
+dist/
+out/
+coverage/
+*.vsix
+package-lock.json
+images/

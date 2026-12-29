@@ -1,0 +1,5 @@
+{
+  "localePaths": ["locales", "project-a/src/lang", "project-b/locales"],
+  "sourceLocale": "zh-CN",
+  "displayLocale": "zh-CN"
+}

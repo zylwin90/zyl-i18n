@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "zyl-i18n 项目配置",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "framework": {
+      "type": "string",
+      "enum": ["auto", "vue", "react"],
+      "default": "auto",
+      "description": "React 使用 i18next namespace，Vue 合并语言对象；auto 识别 JSX/TSX 和 React 项目依赖。"
+    },
+    "defaultNamespace": {
+      "type": "string",
+      "minLength": 1,
+      "default": "translation",
+      "description": "React / i18next 默认 namespace。"
+    },
+    "localePaths": {
+      "type": "array",
+      "default": ["src/locales"],
+      "description": "相对此配置文件所在目录的语言资源目录，不支持 ..、绝对路径或通配符。",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "sourceLocale": {
+      "type": "string",
+      "minLength": 1,
+      "default": "zh-CN",
+      "description": "检查缺失 key 时使用的源语言。"
+    },
+    "displayLocale": {
+      "type": "string",
+      "minLength": 1,
+      "default": "zh-CN",
+      "description": "原位显示、补全说明和定义跳转优先使用的语言。"
+    },
+    "inlineTranslations": {
+      "type": "boolean",
+      "default": true,
+      "description": "是否在 key 原位显示译文。"
+    },
+    "diagnostics": {
+      "type": "boolean",
+      "default": true,
+      "description": "是否提示源语言中不存在的 key。"
+    }
+  }
+}

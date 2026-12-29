@@ -1,0 +1,15 @@
+node_modules/**
+src/**
+test/**
+example/**
+.vscode/**
+out/**
+*.mjs
+test-host.mjs
+tsconfig.json
+package-lock.json
+dist/*.map
+DEVELOPMENT.md
+.prettierrc
+.prettierignore
+.editorconfig

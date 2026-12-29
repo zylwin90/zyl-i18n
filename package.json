@@ -1,0 +1,138 @@
+{
+  "name": "zyl-i18n",
+  "displayName": "zyl-i18n",
+  "description": "Vue and React i18n tools: inline translations, key completion, navigation and missing-key diagnostics.",
+  "version": "0.5.1",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "publisher": "zylwin",
+  "keywords": [
+    "i18n",
+    "vue",
+    "react",
+    "react-i18next",
+    "translation",
+    "localization"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:vue",
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "tsc --noEmit",
+    "build": "npm run check && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test": "tsx --test test/*.test.ts",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "contributes": {
+    "jsonValidation": [
+      {
+        "fileMatch": "**/zyl-i18n.json",
+        "url": "./schemas/zyl-i18n.schema.json"
+      }
+    ],
+    "languages": [
+      {
+        "id": "vue",
+        "aliases": [
+          "Vue",
+          "vue"
+        ],
+        "extensions": [
+          ".vue"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "zyl-i18n.reload",
+        "title": "zyl-i18n: Reload Translations"
+      }
+    ],
+    "configuration": {
+      "title": "zyl-i18n",
+      "properties": {
+        "zylI18n.framework": {
+          "scope": "resource",
+          "type": "string",
+          "enum": [
+            "auto",
+            "vue",
+            "react"
+          ],
+          "default": "auto",
+          "description": "Vue uses merged messages; React enables i18next namespaces. Auto detects JSX/TSX and React project dependencies."
+        },
+        "zylI18n.defaultNamespace": {
+          "scope": "resource",
+          "type": "string",
+          "default": "translation",
+          "description": "Default i18next namespace in React projects."
+        },
+        "zylI18n.inlineTranslations": {
+          "scope": "resource",
+          "type": "boolean",
+          "default": true,
+          "description": "Display translations in place of keys. Reveal the original key when the cursor enters it."
+        },
+        "zylI18n.localePaths": {
+          "scope": "resource",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "src/locales"
+          ],
+          "description": "Workspace-relative locale directories. Supports JSON, TS and JS, e.g. en.ts or en/common.js (merged without a filename prefix)."
+        },
+        "zylI18n.sourceLocale": {
+          "scope": "resource",
+          "type": "string",
+          "default": "zh-CN",
+          "description": "Source locale used for missing-key diagnostics."
+        },
+        "zylI18n.displayLocale": {
+          "scope": "resource",
+          "type": "string",
+          "default": "zh-CN",
+          "description": "Preferred locale for hover, completion and definition; falls back to the source locale."
+        },
+        "zylI18n.diagnostics": {
+          "scope": "resource",
+          "type": "boolean",
+          "default": true,
+          "description": "Report static keys missing from the source locale."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@vue/compiler-dom": "^3.5.0",
+    "@vue/compiler-sfc": "^3.5.0",
+    "jsonc-parser": "^3.3.1",
+    "typescript": "~5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "prettier": "3.10.3",
+    "tsx": "^4.0.0"
+  }
+}
